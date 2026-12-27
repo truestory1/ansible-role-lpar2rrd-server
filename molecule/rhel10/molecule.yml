@@ -1,0 +1,25 @@
+---
+lint: |
+  set -e
+  yamllint .
+  ansible-lint -f full
+dependency:
+  name: galaxy
+driver:
+  name: containers
+platforms:
+  - name: lpar2rrd-rocky10
+    pre_build_image: false
+    # renovate: datasource=docker
+    image: rockylinux/rockylinux:10
+    dockerfile: Dockerfile.j2
+    privileged: true
+    command: "/usr/sbin/init"
+
+provisioner:
+  name: ansible
+  playbooks:
+    converge: ../shared_files/converge.yml
+    prepare: ../shared_files/prepare.yml
+verifier:
+  name: ansible
